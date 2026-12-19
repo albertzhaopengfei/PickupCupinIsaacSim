@@ -14,6 +14,8 @@ from isaacsim.core.experimental.prims import GeomPrim, RigidPrim # type: ignore
 from isaacsim.robot.experimental.manipulators.examples.franka.franka import Franka
 from isaacsim.core.experimental.utils.stage import add_reference_to_stage # type: ignore
 
+import os
+
 # =================== 【感知大脑引入：6.0 Replicator 视觉核心组件】 ===================
 # 引入英伟达 6.0 特区最核心的视觉生成与合成数据采集引擎，负责提取深度图（Depth）与内参矩阵
 import omni.replicator.core as rep # type: ignore
@@ -68,7 +70,10 @@ class FrankaPickCup:
         self.target_position = self.target_position + self.offset
 
         # 挂载手工下载的健康本地 .usda 机器人资产
-        franka_usd = "D:/Isaacsim/USD/FrankaPanda/franka/franka.usda"
+        
+        SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+        REPO_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", "..", "..", "..", "..", ".."))
+        franka_usd = os.path.join(REPO_ROOT, "USD","FrankaPanda", "franka", "franka.usda")
         add_reference_to_stage(usd_path=franka_usd, path=robot_path)
         
         self.robot = Franka(robot_path=robot_path, create_robot=False)
@@ -89,7 +94,9 @@ class FrankaPickCup:
             GeomPrim(paths="/World/ground_plane", apply_collision_apis=True)
 
         # 加载已经在图形界面做好完美“凸分解”的干净杯子 USD 资产
-        cup_usd_path = "D:/Isaacsim/USD/CupNew2.usd"
+        SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+        REPO_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", "..", "..", "..", "..", ".."))
+        cup_usd_path = os.path.join(REPO_ROOT, "USD", "CupNew2.usd")
         cup_stage_path = "/World/custom_cup"
         add_reference_to_stage(usd_path=cup_usd_path, path=cup_stage_path)
         
